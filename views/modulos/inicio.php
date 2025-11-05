@@ -14,6 +14,10 @@ if (!isset($_SESSION['usuario'])) {
     <a href="index.php?page=usuarios">Usuarios</a>
     <?php endif; ?>
 
+    <?php if (isset($_SESSION['usuario']['rol']) && $_SESSION['usuario']['rol'] == 'admin'): ?>
+    <a href="index.php?page=marcas">Marcas</a>
+    <?php endif; ?>
+
     <?php if (isset($_SESSION['usuario']['rol']) && $_SESSION['usuario']['rol'] == 'cliente'): ?>
     <a href="index.php?page=marcas">Marcas</a>
     <?php endif; ?>

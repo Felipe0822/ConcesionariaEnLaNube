@@ -13,54 +13,66 @@ class usuariosController {
     // 🔹 REGISTRO DE USUARIO
     // ============================
     public function registrar() {
-        if ($_SERVER["REQUEST_METHOD"] === "POST") {
-            $nombre = $_POST["nombre"];
-            $apellido = $_POST["apellido"];
-            $cedula = $_POST["cedula"];
-            $correo = $_POST["correo"];
-            $contrasena = password_hash($_POST["contrasena"], PASSWORD_DEFAULT);
-            $rol = 'cliente';
+    if ($_SERVER["REQUEST_METHOD"] === "POST") {
+        $nombre = $_POST["nombre"];
+        $apellido = $_POST["apellido"];
+        $cedula = $_POST["cedula"];
+        $correo = $_POST["correo"];
+        $contrasena = $_POST["contrasena"]; // ← sin hash
+        $rol = 'cliente';
 
-            $usuario = new usuario();
-            $resultado = $usuario->registrarUsuario($nombre, $apellido, $cedula, $correo, $contrasena);
+        $usuario = new usuario();
+        $resultado = $usuario->registrarUsuario($nombre, $apellido, $cedula, $correo, $contrasena);
 
-            if ($resultado) {
-                header("Location: index.php?page=login&success=1");
-            } else {
-                header("Location: index.php?page=registro&error=1");
-            }
-            exit();
+        if ($resultado) {
+            header("Location: index.php?page=login&success=1");
+        } else {
+            header("Location: index.php?page=registro&error=1");
         }
+        exit();
     }
+}
+
+
 
     // ============================
     // 🔹 LOGIN DE USUARIO
     // ============================
     public function login() {
-        if ($_SERVER["REQUEST_METHOD"] === "POST") {
-            $correo = $_POST["correo"];
-            $contrasena = $_POST["contrasena"];
+    if ($_SERVER["REQUEST_METHOD"] === "POST") {
+        $correo = $_POST["correo"];
+        $contrasena = $_POST["contrasena"];
 
-            $usuario = new usuario();
-            $datosUsuario = $usuario->obtenerUsuarioPorCorreo($correo);
+        $usuario = new usuario();
+        $datosUsuario = $usuario->obtenerUsuarioPorCorreo($correo);
 
-            if ($datosUsuario && (
-                    password_verify($contrasena, $datosUsuario["contrasena"]) || 
-                    $contrasena === $datosUsuario["contrasena"])) {
+        if ($datosUsuario) {
+            $hashBD = $datosUsuario["contrasena"];
+
+            // 🔐 Verificamos primero con password_verify (hash bcrypt)
+            // y si no coincide, probamos comparación directa (texto plano)
+            if (password_verify($contrasena, $hashBD) || $contrasena === $hashBD) {
                 $_SESSION["usuario"] = $datosUsuario;
 
+                // Redirección según rol
                 if ($datosUsuario["rol"] === "admin") {
                     header("Location: index.php?page=usuarios");
                 } else {
                     header("Location: index.php?page=inicio");
                 }
                 exit();
-            } else {
-                header("Location: index.php?page=login&error=1");
-                exit();
             }
         }
+
+        // ❌ Si no pasa ninguna verificación
+        header("Location: index.php?page=login&error=1");
+        exit();
     }
+}
+
+
+
+
 
     // ============================
     // 🔹 LISTAR USUARIOS (ADMIN)

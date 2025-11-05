@@ -7,6 +7,7 @@ if (session_status() !== PHP_SESSION_ACTIVE) session_start();
             <li><a href="index.php?page=inicio">Inicio</a></li>
             <?php if (isset($_SESSION['usuario']['rol']) && $_SESSION['usuario']['rol'] === 'admin'): ?>
                 <li><a href="index.php?page=usuarios">Usuarios</a></li>
+                <li><a href="index.php?page=marcas">Marcas</a></li>
             <?php endif; ?>
             <li><a href="index.php?action=logout">Cerrar sesión</a></li>
         <?php else: ?>

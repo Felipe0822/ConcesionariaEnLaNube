@@ -5,11 +5,13 @@ error_reporting(E_ALL);
 
 require_once "controllers/mvcController.php";
 require_once "controllers/usuariosController.php";
+require_once "controllers/marcasController.php";
 require_once "models/conexion.php";
 require_once "models/usuario.php";
 
 $mvc = new mvcController();
 $usuariosCtrl = new usuariosController();
+$marcasCtrl = new marcasController();
 
 // Manejo POST
 // index.php (parte de manejo acciones)
@@ -35,8 +37,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $usuariosCtrl->actualizar();
         exit;
     }
+
+    if ($action === "registrarMarca") {
+        $marcasCtrl->registrarMarca();
+        exit;
+    }
 }
 
+if (isset($_GET["action"]) && $_GET["action"] === "eliminarMarca" && isset($_GET["id"])) {
+    $marcasCtrl->eliminarMarca($_GET["id"]);
+    exit;
+}
 
 // Logout via GET
 if (isset($_GET['action']) && $_GET['action'] === 'logout') {

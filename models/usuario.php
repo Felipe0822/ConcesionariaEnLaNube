@@ -38,17 +38,21 @@ class Usuario {
     // 🔹 Obtener usuario por correo
     // ==========================
     public function obtenerUsuarioPorCorreo($correo) {
-        try {
-            $query = "SELECT * FROM usuarios WHERE correo = :correo LIMIT 1";
-            $stmt = $this->db->prepare($query);
-            $stmt->bindParam(':correo', $correo);
-            $stmt->execute();
-            return $stmt->fetch(PDO::FETCH_ASSOC);
-        } catch (PDOException $e) {
-            error_log("❌ Error en obtenerUsuarioPorCorreo: " . $e->getMessage());
-            return false;
-        }
+    try {
+        $sql = "SELECT idUsuario, nombre, apellido, cedula, correo, contrasena, rol
+                FROM usuarios
+                WHERE correo = :correo
+                LIMIT 1";
+        $stmt = $this->db->prepare($sql);
+        $stmt->bindParam(':correo', $correo);
+        $stmt->execute();
+        return $stmt->fetch(PDO::FETCH_ASSOC);
+    } catch (PDOException $e) {
+        error_log("Error obtenerUsuarioPorCorreo: " . $e->getMessage());
+        return false;
     }
+}
+
 
     // ==========================
     // 🔹 Obtener todos los usuarios
