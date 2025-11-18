@@ -1,5 +1,4 @@
 <?php
-require_once "controllers/marcasController.php";
 $controller = new marcasController();
 $marcas = $controller->listarMarcas();
 ?>

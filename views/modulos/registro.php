@@ -22,7 +22,7 @@
     <h2>Registro de cliente</h2>
 
     <form method="POST" action="index.php">
-        <input type="hidden" name="action" value="register">
+        <input type="hidden" name="action" value="registrar">
 
         <label>Nombre:</label>
         <input type="text" name="nombre" required>

@@ -1,5 +1,4 @@
 <?php
-require_once "controllers/usuariosController.php";
 
 if (isset($_GET['id'])) {
     $idUsuario = $_GET['id'];

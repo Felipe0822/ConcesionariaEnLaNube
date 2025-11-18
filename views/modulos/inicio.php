@@ -5,21 +5,20 @@ if (!isset($_SESSION['usuario'])) {
     exit;
 }
 ?>
-<div class="card">
+<div  class="center"class="card">
     <h2>Bienvenido, <?= htmlspecialchars($_SESSION['usuario']['nombre']) ?></h2>
 
     <p>Has iniciado sesión como <strong><?= htmlspecialchars($_SESSION['usuario']['rol']) ?></strong></p>
 
     <?php if (isset($_SESSION['usuario']['rol']) && $_SESSION['usuario']['rol'] == 'admin'): ?>
-    <a href="index.php?page=usuarios">Usuarios</a>
-    <?php endif; ?>
-
-    <?php if (isset($_SESSION['usuario']['rol']) && $_SESSION['usuario']['rol'] == 'admin'): ?>
-    <a href="index.php?page=marcas">Marcas</a>
+    <a href="index.php?page=usuarios" class="nav-btn">Usuarios</a>
+    <a href="index.php?page=marcas" class="nav-btn">Marcas</a>
+    <a href="index.php?page=automoviles" class="nav-btn">Automoviles</a>
     <?php endif; ?>
 
     <?php if (isset($_SESSION['usuario']['rol']) && $_SESSION['usuario']['rol'] == 'cliente'): ?>
-    <a href="index.php?page=marcas">Marcas</a>
+    <a href="index.php?page=autosCliente" class="nav-btn" >Automoviles</a>
+    <a href="index.php?page=misCompras" class="nav-btn" >Mis compras</a>
     <?php endif; ?>
 
-</div>
+</div>  

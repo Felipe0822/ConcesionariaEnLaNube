@@ -1,24 +1,42 @@
 <?php
+session_start();
+
 ini_set('display_errors', 1);
 ini_set('display_startup_errors', 1);
 error_reporting(E_ALL);
 
+// =========================
+// REQUIRES
+// =========================
 require_once "controllers/mvcController.php";
 require_once "controllers/usuariosController.php";
 require_once "controllers/marcasController.php";
+require_once "controllers/automovilesController.php";
+require_once "controllers/ventasController.php";
+
 require_once "models/conexion.php";
 require_once "models/usuario.php";
+require_once "models/automovil.php";
+require_once "models/ventasModel.php";
 
+// =========================
+// INSTANCIAS
+// =========================
 $mvc = new mvcController();
 $usuariosCtrl = new usuariosController();
 $marcasCtrl = new marcasController();
+$automovilesCtrl = new automovilesController();
+$ventasCtrl = new ventasController();
 
-// Manejo POST
-// index.php (parte de manejo acciones)
+// =========================
+// MANEJO POST
+// =========================
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $action = $_POST['action'] ?? $_GET['action'] ?? '';
 
-    if ($action === 'register' || $action === 'registrar') {
+    $action = $_POST['action'] ?? '';
+
+    // Usuarios
+    if ($action === 'registrar') {
         $usuariosCtrl->registrar();
         exit;
     }
@@ -28,39 +46,86 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         exit;
     }
 
-    if ($action === 'eliminar') {
-        $usuariosCtrl->eliminar();
-        exit;
-    }
-
     if ($action === 'actualizarUsuario') {
         $usuariosCtrl->actualizar();
         exit;
     }
 
+    // Marcas
     if ($action === "registrarMarca") {
         $marcasCtrl->registrarMarca();
         exit;
     }
+
+    // Automóviles
+    if ($action === "agregarAutomovil") {
+        $automovilesCtrl->agregarAutomovil();
+        exit;
+    }
+
+    // PROCESAR COMPRA
+    if ($action === "procesarCompra") {
+        $ventasCtrl->procesarCompra();
+        exit;
+    }
 }
 
+// =========================
+// MANEJO GET
+// =========================
+
+// Vista catálogo autos
+if (isset($_GET["page"]) && $_GET["page"] === "autosCliente") {
+    $automovilesController = new automovilesController();
+    $autos = $automovilesController->autosCliente();
+}
+
+// Mostrar formulario de compra
+if (isset($_GET["action"]) && $_GET["action"] === "comprarAuto") {
+    $ventasCtrl->comprarAuto();
+    
+}
+
+// Vista mis compras
+if (isset($_GET["action"]) && $_GET["action"] === "misCompras") {
+
+    if (!isset($_SESSION["usuario"]["idUsuario"])) {
+        header("Location: index.php?action=login");
+        exit;
+    }
+
+    $compras = $ventasCtrl->misCompras();
+    include "views/modulos/misCompras.php";
+    exit;
+}
+
+// Eliminar marca
 if (isset($_GET["action"]) && $_GET["action"] === "eliminarMarca" && isset($_GET["id"])) {
     $marcasCtrl->eliminarMarca($_GET["id"]);
     exit;
 }
 
-// Logout via GET
+// Eliminar automóvil
+if (isset($_GET["action"]) && $_GET["action"] === "eliminarAutomovil" && isset($_GET["id"])) {
+    $automovilesCtrl->eliminarAutomovil();
+    exit;
+}
+
+// Logout
 if (isset($_GET['action']) && $_GET['action'] === 'logout') {
     $usuariosCtrl->logout();
     exit;
 }
 
-// Preload datos for edit view (so template can access $datos)
-if (isset($_GET['page']) && $_GET['page'] === 'editarUsuario' && isset($_GET['id'])) {
-    $model = new usuario();
-    $datos = $model->obtenerPorId((int)$_GET['id']);
+// Editar automóvil
+if (isset($_GET['page']) && $_GET['page'] === 'editarAutomovil' && isset($_GET['id'])) {
+    $modelAuto = new Automovil();
+    $datos = $modelAuto->obtenerPorId((int)$_GET['id']);
 }
 
-// Render template
+// =========================
+// RENDER PRINCIPAL
+// =========================
 $mvc->template();
+
 ?>

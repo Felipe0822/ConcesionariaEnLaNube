@@ -21,7 +21,7 @@ class usuariosController {
         $contrasena = $_POST["contrasena"]; // ← sin hash
         $rol = 'cliente';
 
-        $usuario = new usuario();
+        $usuario = new Usuario();
         $resultado = $usuario->registrarUsuario($nombre, $apellido, $cedula, $correo, $contrasena);
 
         if ($resultado) {
@@ -53,13 +53,10 @@ class usuariosController {
             // y si no coincide, probamos comparación directa (texto plano)
             if (password_verify($contrasena, $hashBD) || $contrasena === $hashBD) {
                 $_SESSION["usuario"] = $datosUsuario;
-
-                // Redirección según rol
-                if ($datosUsuario["rol"] === "admin") {
-                    header("Location: index.php?page=usuarios");
-                } else {
+                $_SESSION["idUsuario"] = $datosUsuario["idUsuario"];
+                
                     header("Location: index.php?page=inicio");
-                }
+                
                 exit();
             }
         }
