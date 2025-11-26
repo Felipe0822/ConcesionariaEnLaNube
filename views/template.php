@@ -10,7 +10,7 @@
 </head>
 <body>
     <header class="site-header">
-        <div class="wrap">
+        <div  class="wrap">
             <h1 class="logo">Concesionaria</h1>
             <?php include __DIR__ . '/modulos/navegacion.php'; ?>
         </div>

@@ -12,6 +12,12 @@ if (session_status() !== PHP_SESSION_ACTIVE) session_start();
                 <li><a href="index.php?page=automoviles">Automóviles</a></li> <!-- 🔹 Nueva opción -->
             <?php endif; ?>
 
+            
+            <?php if (isset($_SESSION['usuario']['rol']) && $_SESSION['usuario']['rol'] === 'cliente'): ?>
+            <li><a href="index.php?page=autosCliente">Automóviles</a></li>
+            <li><a href="index.php?page=misCompras">Mis compras</a></li>
+            <?php endif; ?>
+
             <li><a href="index.php?action=logout">Cerrar sesión</a></li>
 
         <?php else: ?>

@@ -99,6 +99,34 @@ if (isset($_GET["action"]) && $_GET["action"] === "misCompras") {
     exit;
 }
 
+// Vista informe de compras (solo admin)
+// Vista informe de compras
+if (isset($_GET["page"]) && $_GET["page"] === "informeCompras") {
+
+    if (!isset($_SESSION["usuario"]) || $_SESSION["usuario"]["rol"] !== "admin") {
+        header("Location: index.php?page=inicio");
+        exit;
+    }
+
+    $filtro = $_GET["filtro"] ?? "todos";
+
+    $GLOBALS["informeCompras"] = $ventasCtrl->informeCompras($filtro);
+}
+
+// Informe de ingresos totales
+if (isset($_GET["page"]) && $_GET["page"] === "informeIngresos") {
+
+    if (!isset($_SESSION["usuario"]) || $_SESSION["usuario"]["rol"] !== "admin") {
+        header("Location: index.php?page=inicio");
+        exit;
+    }
+
+    $ventasCtrl->informeIngresosTotales();
+}
+
+
+
+
 // Eliminar marca
 if (isset($_GET["action"]) && $_GET["action"] === "eliminarMarca" && isset($_GET["id"])) {
     $marcasCtrl->eliminarMarca($_GET["id"]);

@@ -99,4 +99,30 @@ class ventasController {
 
         return $this->ventasModel->listarVentasUsuario($idUsuario);
     }
+
+    public function informeCompras() {
+
+    if (!isset($_SESSION["usuario"]) || $_SESSION["usuario"]["rol"] !== "admin") {
+        return null;
+    }
+
+    return $this->ventasModel->listarInformeCompras();
+}
+
+public function informeIngresosTotales() {
+
+    if (!isset($_SESSION["usuario"]) || $_SESSION["usuario"]["rol"] !== "admin") {
+        echo "<h3>No tienes permiso para ver este informe.</h3>";
+        return;
+    }
+
+    $resumen = $this->ventasModel->obtenerResumenIngresos();
+    $GLOBALS["resumenIngresos"] = $resumen;
+
+    // 🔥 Esto es lo que hace que template.php cargue informeIngresos.php
+    $_GET["page"] = "informeIngresos";
+}
+
+
+
 }

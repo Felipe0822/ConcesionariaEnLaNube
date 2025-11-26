@@ -5,8 +5,8 @@ if (!isset($_SESSION['usuario'])) {
     exit;
 }
 ?>
-<div  class="center"class="card">
-    <h2>Bienvenido, <?= htmlspecialchars($_SESSION['usuario']['nombre']) ?></h2>
+<div  class="center" class="card">
+    <h2>Bienvenido, <?= htmlspecialchars($_SESSION['usuario']['nombre'].' '.$_SESSION['usuario']['apellido']) ?></h2>
 
     <p>Has iniciado sesión como <strong><?= htmlspecialchars($_SESSION['usuario']['rol']) ?></strong></p>
 
@@ -14,6 +14,8 @@ if (!isset($_SESSION['usuario'])) {
     <a href="index.php?page=usuarios" class="nav-btn">Usuarios</a>
     <a href="index.php?page=marcas" class="nav-btn">Marcas</a>
     <a href="index.php?page=automoviles" class="nav-btn">Automoviles</a>
+    <a href="index.php?page=informeCompras" class="nav-btn">Compras clientes</a>
+    <a href="index.php?page=informeIngresos" class="nav-btn">Ingresos</a>
     <?php endif; ?>
 
     <?php if (isset($_SESSION['usuario']['rol']) && $_SESSION['usuario']['rol'] == 'cliente'): ?>

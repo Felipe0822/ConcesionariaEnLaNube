@@ -29,4 +29,5 @@ class conexion {
         return $this->pdo;
     }
 }
+
 ?>

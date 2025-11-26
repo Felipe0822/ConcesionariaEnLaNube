@@ -55,6 +55,6 @@ if (isset($_GET['id'])) {
         </div>
 
         <button type="submit" class="btn btn-primary">Guardar Cambios</button>
-        <a href="index.php?page=usuarios" class="btn btn-secondary">Cancelar</a>
+        <a  style="text-align: center;" href="index.php?page=usuarios" class="btn btn-danger">Cancelar</a>
     </form>
 </div>

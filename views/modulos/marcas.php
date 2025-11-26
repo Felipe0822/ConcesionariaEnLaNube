@@ -40,7 +40,7 @@ $marcas = $controller->listarMarcas();
                     <td><?= htmlspecialchars($marca['nombreMarca']) ?></td>
                     <td>
                         <a href="index.php?action=eliminarMarca&id=<?= $marca['idMarca'] ?>&page=marcas" 
-                        class="btn btn-danger btn-sm"
+                        class="btn-danger btn-sm"
                         onclick="return confirm('¿Seguro que deseas eliminar esta marca?');">
                         Eliminar
                         </a>

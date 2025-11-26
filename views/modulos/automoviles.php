@@ -75,7 +75,7 @@ $marcas = $marcaCtrl->listarMarcas();
                 <td><?= htmlspecialchars($auto['marca']) ?></td>
 
                 <td>
-                    <a href="index.php?action=eliminarAutomovil&id=<?= $auto['idAutomovil'] ?>" onclick="return confirm('¿Eliminar?');">
+                    <a style="color:red;" href="index.php?action=eliminarAutomovil&id=<?= $auto['idAutomovil'] ?>" onclick="return confirm('¿Eliminar?');">
                         🗑 Eliminar
                     </a>
                 </td>

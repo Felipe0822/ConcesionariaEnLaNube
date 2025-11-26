@@ -10,7 +10,6 @@ $usuarios = $controller->listarUsuarios();
     <table class="table table-bordered table-hover mt-3">
         <thead class="table-dark">
             <tr>
-                <th>ID</th>
                 <th>Nombre</th>
                 <th>Apellido</th>
                 <th>Cédula</th>
@@ -22,7 +21,6 @@ $usuarios = $controller->listarUsuarios();
         <tbody>
             <?php foreach ($usuarios as $usuario): ?>
                 <tr>
-                    <td><?= htmlspecialchars($usuario['idUsuario']) ?></td>
                     <td><?= htmlspecialchars($usuario['nombre']) ?></td>
                     <td><?= htmlspecialchars($usuario['apellido']) ?></td>
                     <td><?= htmlspecialchars($usuario['cedula']) ?></td>
@@ -31,7 +29,7 @@ $usuarios = $controller->listarUsuarios();
                     <td>
                         <a href="index.php?page=editarUsuario&id=<?= $usuario['idUsuario'] ?>" class="btn btn-warning btn-sm">Editar</a>
                         <a href="index.php?page=usuarios&action=eliminar&id=<?= $usuario['idUsuario'] ?>" 
-                        class="btn btn-danger btn-sm"
+                        class="btn-danger btn-sm"
                         onclick="return confirm('¿Seguro que deseas eliminar este usuario?');">Eliminar </a>
 
                     </td>
@@ -41,4 +39,3 @@ $usuarios = $controller->listarUsuarios();
     </table>
 </div>
 
-<script src="public/js/usuarios.js"></script>
